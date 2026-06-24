@@ -11,7 +11,7 @@ def capex_total_expr(ctx: Contexto):
         ctx.construido(no, "transporte") * custos.capex_transporte(ctx.sub[no], ctx.precos)
         + ctx.construido(no, "coleta") * custos.capex_coleta(ctx.sub[no], ctx.precos)
         for no in ctx.nos)
-    expansao = s.Sum(ctx.expansao[sis] * ctx.sistemas[sis].preco_unit_expansao_ete
+    expansao = s.Sum(ctx.expansao[sis] * ctx.preco_expansao(sis)
                      for sis in ctx.sistemas_ativos)
     return componentes + expansao
 
@@ -49,7 +49,7 @@ def adicionar_restricoes(ctx: Contexto) -> None:
         disponivel = cfg.capacidade_nominal_ls - cfg.vazao_operacao_atual_ls
         carga = s.Sum(ctx.construido(no, "coleta") * vazao.vazao_incremental(ctx.sub[no])
                       for no in ctx.nos if ctx.sub[no].sistema == sis)
-        s.Add(carga <= disponivel + ctx.expansao[sis])
+        s.Add(carga <= disponivel + ctx.expansao_ls(sis))
 
     # 5) CAPEX = limitador de selecao
     capex_total = capex_total_expr(ctx)

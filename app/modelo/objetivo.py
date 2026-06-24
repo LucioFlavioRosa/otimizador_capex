@@ -20,5 +20,5 @@ def definir_objetivo(ctx: Contexto) -> None:
             obj.SetCoefficient(ctx.start[(no, "coleta", m)], vpl_coleta * fator_mes(m))
             obj.SetCoefficient(ctx.start[(no, "transporte", m)], custo_transp * fator_mes(m))
     for sis in ctx.sistemas_ativos:
-        obj.SetCoefficient(ctx.expansao[sis], -ctx.sistemas[sis].preco_unit_expansao_ete / (1 + i))
+        obj.SetCoefficient(ctx.expansao[sis], -ctx.preco_expansao(sis) / (1 + i))
     obj.SetMaximization()

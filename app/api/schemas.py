@@ -53,9 +53,13 @@ class SubBacia(BaseModel):
 class Sistema(BaseModel):
     id: str
     ete: str = ""
-    capacidade_nominal_ls: float
-    vazao_operacao_atual_ls: float
-    preco_unit_expansao_ete: float
+    capacidade_nominal_ls: float = Field(ge=0)
+    vazao_operacao_atual_ls: float = Field(ge=0)
+    preco_unit_expansao_ete: float = Field(ge=0)    # preco nao pode ser negativo (modelo ficaria ilimitado)
+    # Expansao modular (opcional): a ETE expande em PACOTES, nao L/s isolados.
+    # Para expansao continua (legado), OMITA estes campos. Se informados, devem ser > 0.
+    pacote_expansao_ls: Optional[float] = Field(default=None, gt=0)      # tamanho do modulo (L/s)
+    preco_pacote_expansao: Optional[float] = Field(default=None, gt=0)   # custo por pacote; default = preco_unit_expansao_ete * pacote_expansao_ls
 
 
 class Unidade(BaseModel):
@@ -145,5 +149,6 @@ class PlanoResposta(BaseModel):
     vpl_total: float = 0
     indicadores: Indicadores = Field(default_factory=Indicadores)
     expansao_ete_ls: dict[str, float] = Field(default_factory=dict)
+    expansao_ete_pacotes: dict[str, int] = Field(default_factory=dict)   # so para sistemas modulares
     cronograma: list[Obra] = Field(default_factory=list)
     nao_selecionadas: list[NaoSelecionada] = Field(default_factory=list)
