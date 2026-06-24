@@ -1,0 +1,7 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+gunicorn>=21.2
+pydantic>=2.6
+ortools>=9.10
+# opcional: solver HiGHS standalone para benchmark
+# highspy>=1.7

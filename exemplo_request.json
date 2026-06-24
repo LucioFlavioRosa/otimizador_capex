@@ -1,0 +1,273 @@
+{
+  "unidade": {
+    "nome": "Aguas do Rio",
+    "paridade": 1.0,
+    "preco_nova_ligacao": 0.8,
+    "anos_concessao": 35,
+    "taxa_desconto_anual": 0.1,
+    "populacao_total": 100000,
+    "cobertura_atual_pct": 40.0
+  },
+  "precos_capex": {
+    "rede": 0.15,
+    "ligacao": 0.1,
+    "eee": 3.0,
+    "lr": 0.1,
+    "ct": 0.12
+  },
+  "sistemas": [
+    {
+      "id": "SIS-A",
+      "ete": "ETE-A",
+      "capacidade_nominal_ls": 120.0,
+      "vazao_operacao_atual_ls": 70.0,
+      "preco_unit_expansao_ete": 8.0
+    }
+  ],
+  "sub_bacias": [
+    {
+      "id": "SB05",
+      "sistema": "SIS-A",
+      "unidade": "Aguas do Rio",
+      "bloco": "RJ-1",
+      "municipio": "Rio de Janeiro",
+      "populacao": 4000,
+      "vazao_contrib_ete_ls": 12.5,
+      "coleta": {
+        "rede_m": 5000,
+        "ligacoes": 1200
+      },
+      "transporte": {
+        "eee_ls": 12,
+        "lr_m": 800,
+        "ct_m": 0
+      },
+      "comercial": {
+        "fat_agua": 300,
+        "arr_agua": 270,
+        "adimplencia": 0.9,
+        "economias": 1300
+      },
+      "opex": {
+        "energia": 30,
+        "quimicos": 20
+      },
+      "obrigatoria": false,
+      "jusante": [
+        "SB02",
+        "SB01"
+      ],
+      "duracao_transporte_meses": 8,
+      "duracao_coleta_meses": 10
+    },
+    {
+      "id": "SB06",
+      "sistema": "SIS-A",
+      "unidade": "Aguas do Rio",
+      "bloco": "RJ-1",
+      "municipio": "Rio de Janeiro",
+      "populacao": 6000,
+      "vazao_contrib_ete_ls": 18.75,
+      "coleta": {
+        "rede_m": 7500,
+        "ligacoes": 1800
+      },
+      "transporte": {
+        "eee_ls": 19,
+        "lr_m": 1200,
+        "ct_m": 0
+      },
+      "comercial": {
+        "fat_agua": 430,
+        "arr_agua": 400,
+        "adimplencia": 0.93,
+        "economias": 2000
+      },
+      "opex": {
+        "energia": 40,
+        "quimicos": 25
+      },
+      "obrigatoria": false,
+      "jusante": [
+        "SB02",
+        "SB01"
+      ],
+      "duracao_transporte_meses": 10,
+      "duracao_coleta_meses": 12
+    },
+    {
+      "id": "SB02",
+      "sistema": "SIS-A",
+      "unidade": "Aguas do Rio",
+      "bloco": "RJ-1",
+      "municipio": "Rio de Janeiro",
+      "populacao": 1800,
+      "vazao_contrib_ete_ls": 5.2,
+      "coleta": {
+        "rede_m": 2000,
+        "ligacoes": 500
+      },
+      "transporte": {
+        "eee_ls": 6,
+        "lr_m": 500,
+        "ct_m": 600
+      },
+      "comercial": {
+        "fat_agua": 160,
+        "arr_agua": 150,
+        "adimplencia": 0.95,
+        "economias": 560
+      },
+      "opex": {
+        "energia": 18,
+        "quimicos": 10
+      },
+      "obrigatoria": false,
+      "jusante": [
+        "SB01"
+      ],
+      "duracao_transporte_meses": 5,
+      "duracao_coleta_meses": 6
+    },
+    {
+      "id": "SB01",
+      "sistema": "SIS-A",
+      "unidade": "Aguas do Rio",
+      "bloco": "RJ-1",
+      "municipio": "Rio de Janeiro",
+      "populacao": 3000,
+      "vazao_contrib_ete_ls": 9.38,
+      "coleta": {
+        "rede_m": 3000,
+        "ligacoes": 900
+      },
+      "transporte": {
+        "eee_ls": 10,
+        "lr_m": 0,
+        "ct_m": 1500
+      },
+      "comercial": {
+        "fat_agua": 210,
+        "arr_agua": 190,
+        "adimplencia": 0.88,
+        "economias": 1000
+      },
+      "opex": {
+        "energia": 22,
+        "quimicos": 14
+      },
+      "obrigatoria": false,
+      "jusante": [],
+      "duracao_transporte_meses": 6,
+      "duracao_coleta_meses": 5
+    },
+    {
+      "id": "SB04",
+      "sistema": "SIS-A",
+      "unidade": "Aguas do Rio",
+      "bloco": "RJ-2",
+      "municipio": "Duque de Caxias",
+      "populacao": 8000,
+      "vazao_contrib_ete_ls": 26.04,
+      "coleta": {
+        "rede_m": 10000,
+        "ligacoes": 2500
+      },
+      "transporte": {
+        "eee_ls": 26,
+        "lr_m": 0,
+        "ct_m": 900
+      },
+      "comercial": {
+        "fat_agua": 520,
+        "arr_agua": 480,
+        "adimplencia": 0.92,
+        "economias": 2800
+      },
+      "opex": {
+        "energia": 55,
+        "quimicos": 30
+      },
+      "obrigatoria": false,
+      "jusante": [
+        "SB03"
+      ],
+      "duracao_transporte_meses": 9,
+      "duracao_coleta_meses": 14
+    },
+    {
+      "id": "SB03",
+      "sistema": "SIS-A",
+      "unidade": "Aguas do Rio",
+      "bloco": "RJ-2",
+      "municipio": "Duque de Caxias",
+      "populacao": 3800,
+      "vazao_contrib_ete_ls": 11.46,
+      "coleta": {
+        "rede_m": 4500,
+        "ligacoes": 1100
+      },
+      "transporte": {
+        "eee_ls": 11,
+        "lr_m": 600,
+        "ct_m": 0
+      },
+      "comercial": {
+        "fat_agua": 260,
+        "arr_agua": 240,
+        "adimplencia": 0.9,
+        "economias": 1200
+      },
+      "opex": {
+        "energia": 28,
+        "quimicos": 16
+      },
+      "obrigatoria": false,
+      "jusante": [],
+      "duracao_transporte_meses": 6,
+      "duracao_coleta_meses": 8
+    },
+    {
+      "id": "SB07",
+      "sistema": "SIS-A",
+      "unidade": "Aguas do Rio",
+      "bloco": "RJ-1",
+      "municipio": "Rio de Janeiro",
+      "populacao": 9000,
+      "vazao_contrib_ete_ls": 9.38,
+      "coleta": {
+        "rede_m": 9000,
+        "ligacoes": 900
+      },
+      "transporte": {
+        "eee_ls": 10,
+        "lr_m": 1500,
+        "ct_m": 0
+      },
+      "comercial": {
+        "fat_agua": 80,
+        "arr_agua": 60,
+        "adimplencia": 0.7,
+        "economias": 1100
+      },
+      "opex": {
+        "energia": 40,
+        "quimicos": 25
+      },
+      "obrigatoria": true,
+      "jusante": [
+        "SB01"
+      ],
+      "duracao_transporte_meses": 7,
+      "duracao_coleta_meses": 12
+    }
+  ],
+  "parametros": {
+    "cenario": "faturamento",
+    "modo": "anual",
+    "capex_disponivel": 3000.0,
+    "cobertura_min_pp": 0.0,
+    "cobertura_max_pp": 100.0,
+    "horizonte_meses": 36
+  }
+}
