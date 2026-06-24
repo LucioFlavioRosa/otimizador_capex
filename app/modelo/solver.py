@@ -37,7 +37,9 @@ def _extrair(ctx: Contexto, status) -> dict:
                         "vp_receita_direta": 0.0, "vp_receita_indireta": 0.0, "vp_opex": 0.0,
                         "incremento_cobertura_pp": 0.0, "cobertura_final_pct": 0.0,
                         "qtd_novas_ligacoes": 0, "extensao_rede_m": 0, "vazao_incremental_ls": 0.0},
-        "expansao_ete_ls": {s: round(ctx.expansao[s].solution_value(), 2) for s in ctx.sistemas_ativos},
+        "expansao_ete_ls": {s: round(ctx.expansao_ls_valor(s), 2) for s in ctx.sistemas_ativos},
+        "expansao_ete_pacotes": {s: int(round(ctx.expansao[s].solution_value()))
+                                 for s in ctx.sistemas_ativos if ctx.pacote_ls(s)},
         "cronograma": [], "nao_selecionadas": [],
     }
 
@@ -61,7 +63,7 @@ def _extrair(ctx: Contexto, status) -> dict:
                         ind["extensao_rede_m"] += sb.coleta.rede_m
                         ind["vazao_incremental_ls"] += vazao.vazao_incremental(sb)
 
-    capex_exp = sum(ctx.expansao[s].solution_value() * ctx.sistemas[s].preco_unit_expansao_ete
+    capex_exp = sum(ctx.expansao[s].solution_value() * ctx.preco_expansao(s)
                     for s in ctx.sistemas_ativos)
     out["indicadores"]["capex_expansao_ete"] = capex_exp
     out["indicadores"]["capex_total"] += capex_exp
