@@ -6,6 +6,7 @@ from __future__ import annotations
 from ortools.linear_solver import pywraplp
 from app.calculos import custos, vazao, cobertura, vpl
 from app.modelo.contexto import Contexto
+from app.modelo import explicabilidade
 
 
 def criar_solver(nome: str = "SCIP", timeout_s: float | None = None):
@@ -84,6 +85,7 @@ def _extrair(ctx: Contexto, status) -> dict:
                 "obrigatoria": bool(sb.obrigatoria)})
 
     out["cronograma"].sort(key=lambda x: (x["mes_inicio"], x["sub_bacia"]))
+    explicabilidade.anexar_explicabilidade(ctx, out)
     return out
 
 

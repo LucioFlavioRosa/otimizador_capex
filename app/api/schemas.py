@@ -132,6 +132,7 @@ class Obra(BaseModel):
 
 
 class NaoSelecionada(BaseModel):
+    model_config = {"extra": "allow"}   # motivo_exclusao (explicabilidade)
     sub_bacia: str
     vpl_coleta: float
     capex_total: float
