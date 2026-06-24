@@ -87,7 +87,6 @@ class Parametros(BaseModel):
     capex_minimo: float = 0.0
     cobertura_min_pp: float = 0.0
     cobertura_max_pp: float = 100.0
-    teto_capex_mensal: float = 600.0
     max_obras_paralelas: Optional[int] = None
     horizonte_meses: int = 36
     filtros: dict[str, list[str]] = Field(default_factory=dict)

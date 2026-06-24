@@ -63,24 +63,14 @@ def adicionar_restricoes(ctx: Contexto) -> None:
     s.Add(incremento >= p.cobertura_min_pp)
     s.Add(incremento <= p.cobertura_max_pp)
 
-    # 7) (so modo mensal) teto de CAPEX por mes + paralelismo
-    if p.modo == "mensal":
+    # 7) (so modo mensal) numero maximo de obras em paralelo por mes.
+    #    NAO ha teto de CAPEX mensal: o limite de CAPEX e exclusivamente anual/total
+    #    (restricao 5). Mes a mes controla-se apenas o paralelismo de obras.
+    if p.modo == "mensal" and p.max_obras_paralelas is not None:
         for m in meses:
-            gasto = []
+            ativas = []
             for no in ctx.nos:
                 for comp in ("transporte", "coleta"):
                     dur = ctx.dur(no, comp)
-                    capex_obra = (custos.capex_transporte(ctx.sub[no], ctx.precos) if comp == "transporte"
-                                  else custos.capex_coleta(ctx.sub[no], ctx.precos))
-                    ativa = s.Sum(ctx.start[(no, comp, k)] for k in range(max(1, m - dur + 1), m + 1))
-                    gasto.append(ativa * (capex_obra / dur))
-            s.Add(s.Sum(gasto) <= p.teto_capex_mensal)
-
-        if p.max_obras_paralelas is not None:
-            for m in meses:
-                ativas = []
-                for no in ctx.nos:
-                    for comp in ("transporte", "coleta"):
-                        dur = ctx.dur(no, comp)
-                        ativas.append(s.Sum(ctx.start[(no, comp, k)] for k in range(max(1, m - dur + 1), m + 1)))
-                s.Add(s.Sum(ativas) <= p.max_obras_paralelas)
+                    ativas.append(s.Sum(ctx.start[(no, comp, k)] for k in range(max(1, m - dur + 1), m + 1)))
+            s.Add(s.Sum(ativas) <= p.max_obras_paralelas)
