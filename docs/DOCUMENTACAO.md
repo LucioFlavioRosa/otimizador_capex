@@ -44,7 +44,7 @@ Incremento cob.   = 100 · populacao / populacao_total
 4. Capacidade da ETE + expansão.
 5. CAPEX como **limitador de seleção** (`capex_minimo ≤ total ≤ capex_disponivel`).
 6. Cobertura em intervalo.
-7. (modo mensal) teto de CAPEX por mês e paralelismo.
+7. (modo mensal) nº máximo de obras em paralelo. **Não há teto de CAPEX mensal** — o limite de CAPEX é exclusivamente anual/total (item 5).
 
 ## Contrato (`app/api/schemas.py`)
 Entrada: `{unidade, precos_capex, sistemas[], sub_bacias[], parametros}`.
